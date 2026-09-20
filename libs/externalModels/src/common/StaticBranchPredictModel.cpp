@@ -38,34 +38,31 @@ void StaticBranchPredictModel::setPc_np(uint64_t pc_np_)
 
 uint64_t StaticBranchPredictModel::getPc(void)
 {
-  // Set info print default
-  mispredicted_info = false;
-  pc_info = pc_p;
   if(!branchInstr)
   {
     return pc_p;
   }
-  else
+
+  branch_info = true;
+  mispredicted_info = false;
+  pc_info = pc_p;
+  branchInstr = false;
+
+  // Always predict branch-not-taken
+  if(pc_ptr[getInstrIndex()] == branchTarget)
   {
-    // Always predict branch-not-taken
-    if(pc_ptr[getInstrIndex()] == branchTarget)
-    {
-      // Set info print for misprediction
-      mispredicted_info = true;
-      pc_info = pc_np;
-      return pc_np;
-    }
-    else
-    {
-      return pc_p;
-    }
+    mispredicted_info = true;
+    pc_info = pc_np;
+    return pc_np;
   }
+  return pc_p;
 }
 
 std::string StaticBranchPredictModel::getInfoHeader()
 {
   std::stringstream ret_strs;
-  ret_strs << "br:mispredict";
+  ret_strs << "br:is_branch";
+  ret_strs << "," << "br:mispredict";
   ret_strs << "," << "br:pc_avail";
   return ret_strs.str();
 }
@@ -73,8 +70,11 @@ std::string StaticBranchPredictModel::getInfoHeader()
 std::string StaticBranchPredictModel::getInfoStream()
 {
   std::stringstream ret_strs;
-  ret_strs << mispredicted_info;
+  ret_strs << branch_info;
+  ret_strs << "," << mispredicted_info;
   ret_strs << "," << pc_info;
+  branch_info = false;
+  mispredicted_info = false;
   return ret_strs.str();
 }
 

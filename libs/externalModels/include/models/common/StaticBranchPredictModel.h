@@ -46,6 +46,7 @@ private:
     uint64_t branchTarget = 0;
     bool branchInstr = false;
     // Status variables for info-print (tracing)
+    bool branch_info = false;
     bool mispredicted_info = false;
     uint64_t pc_info = 0;
 };
