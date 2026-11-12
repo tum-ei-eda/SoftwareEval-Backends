@@ -1,0 +1,2536 @@
+/*
+* Copyright 2026 Chair of EDA, Technical University of Munich
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*	 http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+
+/********************* AUTO GENERATE FILE (create by M2-ISA-R-Perf) *********************/
+
+
+#include <algorithm>
+#include <cstdint>
+
+#include "PerformanceModel.h"
+
+#include "VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel.h"
+
+namespace VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue{
+
+SchedulingFunctionSet* VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet = new SchedulingFunctionSet("VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet");
+
+static SchedulingFunction *schedulingFunction_add = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "add",
+  0,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sub = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sub",
+  1,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_slt = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "slt",
+  2,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sltu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sltu",
+  3,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_xor = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "xor",
+  4,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_or = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "or",
+  5,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_and = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "and",
+  6,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_addi = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "addi",
+  7,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_slti = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "slti",
+  8,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sltiu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sltiu",
+  9,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_xori = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "xori",
+  10,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_ori = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "ori",
+  11,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_andi = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "andi",
+  12,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sll = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sll",
+  13,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// SHIFT_SC
+uint64_t n_SHIFT_SC;
+n_SHIFT_SC = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_SHIFT_SC, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// ShiftResult
+uint64_t n_ShiftResult;
+n_ShiftResult = n_EX_early + 1;
+perfModel->regModel.setXd(n_ShiftResult);
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_ShiftResult, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_srl = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "srl",
+  14,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// SHIFT_SC
+uint64_t n_SHIFT_SC;
+n_SHIFT_SC = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_SHIFT_SC, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// ShiftResult
+uint64_t n_ShiftResult;
+n_ShiftResult = n_EX_early + 1;
+perfModel->regModel.setXd(n_ShiftResult);
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_ShiftResult, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sra = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sra",
+  15,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// SHIFT_SC
+uint64_t n_SHIFT_SC;
+n_SHIFT_SC = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_SHIFT_SC, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// ShiftResult
+uint64_t n_ShiftResult;
+n_ShiftResult = n_EX_early + 1;
+perfModel->regModel.setXd(n_ShiftResult);
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_ShiftResult, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_slli = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "slli",
+  16,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// SHIFT_SC
+uint64_t n_SHIFT_SC;
+n_SHIFT_SC = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_SHIFT_SC, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// ShiftResult
+uint64_t n_ShiftResult;
+n_ShiftResult = n_EX_early + 1;
+perfModel->regModel.setXd(n_ShiftResult);
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_ShiftResult, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_srli = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "srli",
+  17,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// SHIFT_SC
+uint64_t n_SHIFT_SC;
+n_SHIFT_SC = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_SHIFT_SC, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// ShiftResult
+uint64_t n_ShiftResult;
+n_ShiftResult = n_EX_early + 1;
+perfModel->regModel.setXd(n_ShiftResult);
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_ShiftResult, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_srai = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "srai",
+  18,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// SHIFT_SC
+uint64_t n_SHIFT_SC;
+n_SHIFT_SC = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_SHIFT_SC, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// ShiftResult
+uint64_t n_ShiftResult;
+n_ShiftResult = n_EX_early + 1;
+perfModel->regModel.setXd(n_ShiftResult);
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_ShiftResult, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_lui = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "lui",
+  19,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_auipc = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "auipc",
+  20,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_mul = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "mul",
+  21,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// MUL_SC
+uint64_t n_MUL_SC;
+n_MUL_SC = n_ID_stage + 1;
+perfModel->regModel.setXd(n_MUL_SC);
+// EX_early
+uint64_t n_EX_early = n_MUL_SC;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_mulh = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "mulh",
+  22,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// MUL_SC
+uint64_t n_MUL_SC;
+n_MUL_SC = n_ID_stage + 1;
+perfModel->regModel.setXd(n_MUL_SC);
+// EX_early
+uint64_t n_EX_early = n_MUL_SC;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_mulhsu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "mulhsu",
+  23,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// MUL_SC
+uint64_t n_MUL_SC;
+n_MUL_SC = n_ID_stage + 1;
+perfModel->regModel.setXd(n_MUL_SC);
+// EX_early
+uint64_t n_EX_early = n_MUL_SC;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_mulhu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "mulhu",
+  24,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// MUL_SC
+uint64_t n_MUL_SC;
+n_MUL_SC = n_ID_stage + 1;
+perfModel->regModel.setXd(n_MUL_SC);
+// EX_early
+uint64_t n_EX_early = n_MUL_SC;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_div = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "div",
+  25,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_divu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "divu",
+  26,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_rem = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "rem",
+  27,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_remu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "remu",
+  28,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early = n_ALU;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_csrrw = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "csrrw",
+  29,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// CSR
+uint64_t n_CSR;
+n_CSR = n_ID_stage + 1;
+perfModel->regModel.setXd(n_CSR);
+// EX_early
+uint64_t n_EX_early = n_CSR;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_csrrs = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "csrrs",
+  30,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// CSR
+uint64_t n_CSR;
+n_CSR = n_ID_stage + 1;
+perfModel->regModel.setXd(n_CSR);
+// EX_early
+uint64_t n_EX_early = n_CSR;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_csrrc = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "csrrc",
+  31,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// CSR
+uint64_t n_CSR;
+n_CSR = n_ID_stage + 1;
+perfModel->regModel.setXd(n_CSR);
+// EX_early
+uint64_t n_EX_early = n_CSR;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_csrrwi = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "csrrwi",
+  32,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// CSR
+uint64_t n_CSR;
+n_CSR = n_ID_stage + 1;
+perfModel->regModel.setXd(n_CSR);
+// EX_early
+uint64_t n_EX_early = n_CSR;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_csrrsi = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "csrrsi",
+  33,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// CSR
+uint64_t n_CSR;
+n_CSR = n_ID_stage + 1;
+perfModel->regModel.setXd(n_CSR);
+// EX_early
+uint64_t n_EX_early = n_CSR;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_csrrci = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "csrrci",
+  34,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// CSR
+uint64_t n_CSR;
+n_CSR = n_ID_stage + 1;
+perfModel->regModel.setXd(n_CSR);
+// EX_early
+uint64_t n_EX_early = n_CSR;
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sb = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sb",
+  35,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_W_D8192
+uint64_t n_DPort_W_D8192;
+n_DPort_W_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early = n_DPort_W_D8192;
+perfModel->MEM_early = n_MEM_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sh = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sh",
+  36,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_W_D8192
+uint64_t n_DPort_W_D8192;
+n_DPort_W_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early = n_DPort_W_D8192;
+perfModel->MEM_early = n_MEM_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_sw = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "sw",
+  37,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_W_D8192
+uint64_t n_DPort_W_D8192;
+n_DPort_W_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early = n_DPort_W_D8192;
+perfModel->MEM_early = n_MEM_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_lb = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "lb",
+  38,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_R_D8192
+uint64_t n_DPort_R_D8192;
+n_DPort_R_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_DPort_R_D8192, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+perfModel->regModel.setXdWB(n_Reg);
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_lh = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "lh",
+  39,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_R_D8192
+uint64_t n_DPort_R_D8192;
+n_DPort_R_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_DPort_R_D8192, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+perfModel->regModel.setXdWB(n_Reg);
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_lw = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "lw",
+  40,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_R_D8192
+uint64_t n_DPort_R_D8192;
+n_DPort_R_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_DPort_R_D8192, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+perfModel->regModel.setXdWB(n_Reg);
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_lbu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "lbu",
+  41,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_R_D8192
+uint64_t n_DPort_R_D8192;
+n_DPort_R_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_DPort_R_D8192, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+perfModel->regModel.setXdWB(n_Reg);
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_lhu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "lhu",
+  42,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// LSU
+uint64_t n_LSU;
+n_LSU = n_ID_stage + 1;
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_LSU, perfModel->MEM_early});
+perfModel->EX_early = n_EX_early;
+// DPort_R_D8192
+uint64_t n_DPort_R_D8192;
+n_DPort_R_D8192 = n_EX_early + perfModel->dCache8192Model.getDelay();
+// MEM_early
+uint64_t n_MEM_early;
+n_MEM_early = std::max({n_DPort_R_D8192, perfModel->WB_stage});
+perfModel->MEM_early = n_MEM_early;
+// Reg
+uint64_t n_Reg;
+n_Reg = n_MEM_early + 1;
+perfModel->regModel.setXdWB(n_Reg);
+// WB_stage
+uint64_t n_WB_stage = n_Reg;
+perfModel->WB_stage = n_WB_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_beq = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "beq",
+  43,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_bne = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "bne",
+  44,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_blt = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "blt",
+  45,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_bge = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "bge",
+  46,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_bltu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "bltu",
+  47,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_bgeu = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "bgeu",
+  48,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// uA_OF_B
+uint64_t n_uA_OF_B;
+n_uA_OF_B = std::max({n_IF_stage, perfModel->regModel.getXb()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, n_uA_OF_B, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction__def = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "_def",
+  49,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// ID_stage
+uint64_t n_ID_stage = n_Decoder;
+perfModel->ID_stage = n_ID_stage;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_jal = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "jal",
+  50,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_ALU, n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+static SchedulingFunction *schedulingFunction_jalr = new SchedulingFunction(
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_SchedulingFunctionSet,
+  "jalr",
+  51,
+  [](PerformanceModel* perfModel_){
+  VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel* perfModel = static_cast<VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue_PerformanceModel*>(perfModel_);
+  // Enter
+uint64_t n_Enter = perfModel->IF_stage;
+// IPort_R_I4096
+uint64_t n_IPort_R_I4096;
+n_IPort_R_I4096 = n_Enter + perfModel->iCache4096Model.getDelay();
+// PCGen
+uint64_t n_PCGen;
+uint64_t n_PCGen_max;
+n_PCGen_max = std::max({n_Enter, perfModel->vexDynamicBranchPredModel.getPc()});
+n_PCGen = n_PCGen_max + 1;
+perfModel->vexDynamicBranchPredModel.setPc_p(n_PCGen);
+// IF_stage
+uint64_t n_IF_stage;
+n_IF_stage = std::max({n_IPort_R_I4096, n_PCGen, perfModel->ID_stage});
+perfModel->IF_stage = n_IF_stage;
+// Decoder
+uint64_t n_Decoder;
+n_Decoder = n_IF_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_d(n_Decoder);
+// uA_OF_A
+uint64_t n_uA_OF_A;
+n_uA_OF_A = std::max({n_IF_stage, perfModel->regModel.getXa()});
+// ID_stage
+uint64_t n_ID_stage;
+n_ID_stage = std::max({n_Decoder, n_uA_OF_A, perfModel->EX_early});
+perfModel->ID_stage = n_ID_stage;
+// ALU
+uint64_t n_ALU;
+n_ALU = n_ID_stage + 1;
+perfModel->regModel.setXd(n_ALU);
+// BranchExecute
+uint64_t n_BranchExecute;
+n_BranchExecute = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_np(n_BranchExecute);
+// BranchDecodeRelease
+uint64_t n_BranchDecodeRelease;
+n_BranchDecodeRelease = n_ID_stage + 1;
+perfModel->vexDynamicBranchPredModel.setPc_e(n_BranchDecodeRelease);
+// EX_early
+uint64_t n_EX_early;
+n_EX_early = std::max({n_ALU, n_BranchExecute, n_BranchDecodeRelease});
+perfModel->EX_early = n_EX_early;
+
+  }
+);
+
+
+} // namespace VexRiscv_I4096_D8192_PredDynamic_Bypasstrue_MulDivtrue_HwDivfalse_ScMultrue_ScShifttrue_Safetrue_Cfutrue

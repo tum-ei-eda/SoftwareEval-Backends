@@ -1,0 +1,13 @@
+
+TARGET_SOURCES(SWEVAL_BACKENDS_LIB PRIVATE
+  	src/VexRiscv_PredDynamicTarget_BypassTrue_PerformanceModel.cpp
+	src/VexRiscv_PredDynamicTarget_BypassTrue_Printer.cpp
+	src/VexRiscv_PredDynamicTarget_BypassTrue_InstructionPrinters.cpp
+	src/VexRiscv_PredDynamicTarget_BypassTrue_Channel.cpp
+	src/VexRiscv_PredDynamicTarget_BypassTrue_SchedulingFunction.cpp
+
+)
+
+TARGET_INCLUDE_DIRECTORIES(SWEVAL_BACKENDS_LIB PRIVATE
+include
+)

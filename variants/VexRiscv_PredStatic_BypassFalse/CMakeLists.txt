@@ -1,0 +1,13 @@
+
+TARGET_SOURCES(SWEVAL_BACKENDS_LIB PRIVATE
+  	src/VexRiscv_PredStatic_BypassFalse_Channel.cpp
+	src/VexRiscv_PredStatic_BypassFalse_InstructionPrinters.cpp
+	src/VexRiscv_PredStatic_BypassFalse_Printer.cpp
+	src/VexRiscv_PredStatic_BypassFalse_SchedulingFunction.cpp
+	src/VexRiscv_PredStatic_BypassFalse_PerformanceModel.cpp
+
+)
+
+TARGET_INCLUDE_DIRECTORIES(SWEVAL_BACKENDS_LIB PRIVATE
+include
+)
